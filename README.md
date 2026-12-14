@@ -1,6 +1,12 @@
 # Aqua-System
 
-Aqua-System is a student team's proposal for the Challenge Cup competition. We are exploring how a mobile robot could map soil moisture across a field and help growers decide where to irrigate and how much water to apply. The project is in the design stage.
+Run `python server.py` with Python 3.11+ and open http://127.0.0.1:8000/ for a simulated survey. No external packages required.
+
+使用 Python 3.11+ 在仓库根目录运行 `python server.py`，打开 http://127.0.0.1:8000/ 。默认展示模拟样本。点击“切换巡田任务”，输入新任务名和地块尺寸即可录入独立数据。请在使用前核对决策参数。建议仅供试验复核。
+
+[开发约定](AGENTS.md) · [任务路线](ROADMAP.md) · [架构与补测方案](docs/ARCHITECTURE.md) · [数据接入示例](docs/API.md) · [决策模型](docs/AI_DESIGN.md) · [硬件联调](docs/hardware.md)
+
+Aqua-System is a student team's proposal for the Challenge Cup competition. We are exploring how a mobile robot could map soil moisture across a field and help growers decide where to irrigate and how much water to apply. A local software prototype is available. Field trials and robot integration are pending.
 
 ### How a field survey would work
 
@@ -14,7 +20,7 @@ The robot would stop at sampling points along a route, insert a probe into the s
 
 ## 智墒巡田
 
-智墒巡田是面向挑战杯的学生团队项目，目前处于方案设计阶段。我们希望用移动机器人测出同一块田里不同位置的土壤水分差异，为“哪里需要浇水、需要浇多少”提供依据。
+智墒巡田是面向挑战杯的学生团队项目，现已提供本地软件原型，实车联调与田间验证待完成。我们希望用移动机器人测出同一块田里不同位置的土壤水分差异，为“哪里需要浇水、需要浇多少”提供依据。
 
 ### 一次巡田如何进行
 

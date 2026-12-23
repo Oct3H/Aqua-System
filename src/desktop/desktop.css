@@ -1,0 +1,11 @@
+/* Keep traffic lights and draggable space separate from field controls. */
+header.wrap { -webkit-app-region: drag; }
+header.wrap :is(button,nav,input,select) { -webkit-app-region: no-drag; }
+html[data-desktop=mac] header.wrap { padding-top: 14px; }
+html[data-desktop=mac] header .brand { margin-left: max(0px, 92px - var(--edge)); }
+@media(max-width:960px){
+  html[data-desktop=mac] header.wrap { padding-top: 30px; }
+  html[data-desktop=mac] header .brand { margin-left: 0; }
+}
+html[data-desktop] #rdkCommand,html[data-desktop] #rdkCommand+p,
+html[data-desktop] #rdkGuide + details { display:none; }

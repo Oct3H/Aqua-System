@@ -1,0 +1,2 @@
+757d97c0f3841a7584e1377d38a05b433ecba4d145c71aa30d7484f18f4ceaad  Aqua-System-Windows-x64.zip
+2f41df5c0c480f1ca1fd9d9e16db2ad55453687d2b844d9ef9ea8df4846277b5  Aqua-System-macOS-arm64.zip

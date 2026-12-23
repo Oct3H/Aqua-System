@@ -1,0 +1,25 @@
+{
+  "survey": "SIM-LOG-01",
+  "points": [
+    {
+      "id": "P01", "time": "2026-12-13T09:00:00+08:00",
+      "x": 5, "y": 5, "moisture": 20.3,
+      "modules": {"simulated": true, "field_id": "demo", "depth_mm": 150, "calibration_id": "LAB-V1", "device_id": "SIM-01", "temperature": 18.2}
+    },
+    {
+      "id": "P02", "time": "2026-12-13T09:02:00+08:00",
+      "x": 15, "y": 5, "moisture": 21.5,
+      "modules": {"simulated": true, "field_id": "demo", "depth_mm": 150, "calibration_id": "LAB-V1", "device_id": "SIM-01", "temperature": 18.3}
+    },
+    {
+      "id": "P03", "time": "2026-12-13T09:04:00+08:00",
+      "x": 15, "y": 15, "moisture": 19.8,
+      "modules": {"simulated": true, "field_id": "demo", "depth_mm": 150, "calibration_id": "LAB-V1", "device_id": "SIM-01", "temperature": 18.3}
+    },
+    {
+      "id": "P04", "time": "2026-12-13T09:06:00+08:00",
+      "x": 5, "y": 5, "moisture": 20.7,
+      "modules": {"simulated": true, "field_id": "demo", "depth_mm": 150, "calibration_id": "LAB-V1", "device_id": "SIM-01", "temperature": 18.4}
+    }
+  ]
+}

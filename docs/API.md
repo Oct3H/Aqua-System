@@ -2,7 +2,7 @@
 
 ## 用模拟数据跑通一次巡田
 
-在项目根目录运行 `python server.py`。另开终端运行 `python`，将下面整段粘贴到 Python 交互环境。仅需标准库。示例会向独立任务 `SIM-01` 写入四条模拟观测，包含一次同点复测。
+在仓库的 `src/` 目录运行 `python server.py`。另开终端运行 `python`，将下面整段粘贴到 Python 交互环境。仅需标准库。示例会向独立任务 `SIM-01` 写入四条模拟观测，包含一次同点复测。
 
 ```python
 import json

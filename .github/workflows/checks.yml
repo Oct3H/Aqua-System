@@ -6,6 +6,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: src
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,5 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m unittest discover -v
-      - run: node --check app.js
+      - run: python -m pip install -r requirements-rover.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --check app.js && node --check desktop/main.cjs
+      - run: node --test tests/test_*.cjs

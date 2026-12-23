@@ -1,0 +1,2 @@
+*.command text eol=lf
+src/rdk_askpass text eol=lf

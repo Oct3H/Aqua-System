@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqua System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="survey.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -8 -8 -8 23.5 0"/>
+    </filter>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></symbol>
+    <symbol id="i-hub" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h5"/></symbol>
+    <symbol id="i-insight" viewBox="0 0 24 24"><path d="M10 3c1.3 6.4 2.6 7.7 9 9-6.4 1.3-7.7 2.6-9 9-1.3-6.4-2.6-7.7-9-9 6.4-1.3 7.7-2.6 9-9Z"/><path d="M19 1v6m-3-3h6"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.2"/><path d="M4 5.5v13c0 4.2 16 4.2 16 0v-13M4 12c0 4.2 16 4.2 16 0"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6M4 9a8.5 8.5 0 0 1 16-1l.1 1M20 15a8.5 8.5 0 0 1-16 1l-.1-1"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.2-7.5 11.8-7.5 11.8S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.65"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C10 5.5 4.8 10.6 4.8 14.5a7.2 7.2 0 0 0 14.4 0C19.2 10.6 14 5.5 12 2Z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3 3.5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.4 4a1.8 1.8 0 0 1 3.2 0l8 14a1.7 1.7 0 0 1-1.5 2.5H3.9A1.7 1.7 0 0 1 2.4 18zM12 9v4m0 3v.4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H17a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-rover" viewBox="0 0 24 24"><path d="M4 16V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M2 12h2m16 0h2M12 7V3m-2 0h4M8 12h1m6 0h1"/><rect x="3" y="16" width="18" height="5" rx="2.5"/><path d="M7 18.5h.2m9.6 0h.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4m-16 12 5-1 13-13a1.6 1.6 0 0 0 0-2l-2-2a1.6 1.6 0 0 0-2 0L4 16zM14 21h7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11c5 0 7 3 7 9"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M10 4H5Q3 4 3 6v12q0 2 2 2h5M14 4h5q2 0 2 2v12q0 2-2 2h-5M12 2v20M6 12h3m6-3h3m-3 6h3"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="M5 5l11 7-11 7zM19 5v14"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM15 4h5v16h-5z"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M5 12h14M8 9h.2m3.8-2h.2m3.8 2h.2M8 15h.2m3.8 2h.2m3.8-2h.2"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 19 7-14 4 8 3-5 6 11zM7 9l2 2 2-2"/></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><path d="m4 12 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 1-4ZM7 9l8 8m-4 4h10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-field" viewBox="0 0 32 32"><path d="m3 13 12-7a2 2 0 0 1 2 0l12 7a1 1 0 0 1 0 2l-12 7a2 2 0 0 1-2 0L3 15a1 1 0 0 1 0-2ZM3 19l12 7a2 2 0 0 0 2 0l12-7M9 18l14-8m-8 11 13-8M10 10l6 4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 7a6.4 6.4 0 0 0 0 10M16 7a6.4 6.4 0 0 1 0 10M5 4a10.4 10.4 0 0 0 0 16M19 4a10.4 10.4 0 0 1 0 16"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  </svg>
+  <div class="landscape" aria-hidden="true">
+    <svg id="contours" viewBox="0 0 1440 900" preserveAspectRatio="none"></svg>
+  </div>
+  <header class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 44 44" fill="currentColor" aria-hidden="true">
+        <path d="M21.8 1C16 9.6 5 21 5 27c8-1 20.3-7.2 23-17.5zM5 30.5C14.8 29 25.5 24 30.4 13l4.4 6.6C30.7 30.8 16.1 36 8 36a16 16 0 0 1-3-5.5ZM11 39c11-1.4 21.4-6.4 26-15.9C43.1 40 23.7 47 11 39Z"/>
+      </svg>
+      <span>Aqua <b>System</b></span>
+    </div>
+    <button id="switchField" class="glass" title="切换或新建田地" aria-haspopup="dialog" aria-controls="fieldPicker">
+      <svg><use href="#i-field"/></svg><span><small id="fieldScope">当前田地</small><b id="fieldName">试验田 01</b></span><svg><use href="#i-down"/></svg>
+    </button>
+    <div class="actions">
+      <button class="glass" id="hubLaunch" aria-label="模型配置" title="Model Hub · 模型配置" aria-haspopup="dialog"><svg><use href="#i-hub"/></svg><span>模型</span></button>
+      <button class="glass" id="openSettings" aria-label="设置" title="设置" aria-haspopup="dialog"><svg><use href="#i-tune"/></svg><span>设置</span></button>
+    </div>
+    <nav class="glass segment" aria-label="当前田地的功能">
+      <button id="overviewTab" aria-controls="overview" aria-pressed="true"><svg><use href="#i-map"/></svg>巡田总览</button>
+      <button id="missionsTab" aria-controls="missions" aria-pressed="false"><svg><use href="#i-route"/></svg>任务中心</button>
+      <button id="analysisTab" aria-controls="analysis" aria-pressed="false"><svg><use href="#i-insight"/></svg>智能分析</button>
+      <button id="recordsTab" aria-controls="records" aria-pressed="false"><svg><use href="#i-data"/></svg>采样记录</button>
+      <button id="reportsTab" aria-controls="reports" aria-pressed="false"><svg><use href="#i-doc"/></svg>分析报告</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p role="alert" id="error" hidden></p>
+    <div id="demoBar" hidden>
+      <b>演示模式</b><span>临时数据 · 仅网页模拟</span>
+      <button id="restartDemo"><svg><use href="#i-refresh"/></svg>重新演示</button>
+      <button id="exitDemo">退出演示</button>
+    </div>
+    <div id="reviewBar" hidden><span id="reviewName"></span><button id="exitReview">返回原数据 <svg><use href="#i-close"/></svg></button></div>
+    <section id="overview" aria-label="巡田总览">
+      <div class="stage">
+        <div class="heading">
+          <h1 id="title">Field <em>01</em></h1>
+          <div class="meta"><button id="dataSource" title="采样数据来源"><i class="signal"></i><span id="mode">模拟数据</span><svg><use href="#i-down"/></svg></button><i></i><span id="size"></span></div>
+        </div>
+        <div id="viewport">
+          <div class="plot" id="plot">
+            <div class="soil"></div>
+            <canvas id="terrainCanvas" width="1672" height="941" aria-hidden="true" hidden></canvas>
+            <svg id="map" viewBox="0 0 1672 941" tabindex="0" role="group" aria-label="交互田块，方向键切换采样点或分区"></svg>
+            <button id="rover" class="map-label" hidden><svg><use href="#i-rover"/></svg><span>Rover 01</span></button>
+            <button id="pin" class="map-label glass" hidden aria-controls="detail" aria-expanded="false"></button>
+          </div>
+        </div>
+        <div id="empty" class="glass" hidden>暂无采样记录<button id="startReading">录入采样 ↗</button></div>
+        <aside id="detail" class="glass" aria-live="polite" hidden></aside>
+        <button id="simulate" class="glass" title="模拟采样" hidden><svg><use href="#i-route"/></svg><span>模拟采样</span></button>
+        <div class="map-tools" role="group" aria-label="地块工具">
+          <div class="glass toolset">
+            <button id="openElevation" title="导入 2.5D 地形" aria-label="导入 2.5D 地形"><svg><use href="#i-mountain"/></svg><span>地形导入</span></button>
+            <button id="editField" title="拼田与规划路线" aria-label="编辑地块与规划路线"><svg><use href="#i-edit"/></svg><span>地块设计</span></button>
+          </div>
+          <div class="glass toolset">
+            <div id="viewOptions" role="group" aria-label="地块视角">
+              <button id="flatView" aria-pressed="false" title="正上方查看地块">俯视</button>
+              <button id="modelView" aria-pressed="true" title="拖动三维模型旋转视角">3D</button>
+            </div>
+            <button id="expand" aria-label="放大田块" aria-pressed="false" title="放大田块"><svg><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <button id="resetView" hidden><svg><use href="#i-refresh"/></svg>重置视角</button>
+        <small id="posterNote" hidden>AI 示意图</small>
+        <div id="legend" hidden></div>
+      </div>
+      <div class="toolbar bar">
+        <div class="summary"><button id="refresh" aria-label="刷新采样数据" title="刷新采样数据"><svg><use href="#i-refresh"/></svg></button><span id="count"></span><i></i><span id="stamp"></span></div>
+        <div class="layers glass segment" role="group" aria-label="图层">
+          <button id="terrain" aria-pressed="true"><svg><use href="#i-box"/></svg>地块模型</button>
+          <button id="water" aria-pressed="false"><svg><use href="#i-drop"/></svg>墒情分布</button>
+          <button id="risk" aria-pressed="false"><svg><use href="#i-warning"/></svg>缺水风险</button>
+        </div>
+        <label class="route"><svg><use href="#i-route"/></svg><span id="routeLabel">采样路线</span><input type="checkbox" checked id="route" role="switch"></label>
+      </div>
+      <section id="stats" class="glass" aria-label="巡田指标"></section>
+    </section>
+
+    <section id="missions" aria-labelledby="missionsTab" hidden>
+      <div id="missionUnbound" class="glass mission-prompt" hidden>
+        <h2>先给这批采样建立田地</h2>
+        <p>当前是独立批次。保存地块后，采样记录会随田地一起打开，也可以为它创建巡田任务。</p>
+        <button class="solid" id="bindField">地块设计 <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div id="missionEmpty" class="glass mission-prompt" hidden>
+        <h2>这块田还没有可用路线</h2>
+        <p>检查禁行格和断开的区域，或手动标记可到达的采样点。保存后再创建巡田任务。</p>
+        <button class="solid" id="fixRoute">规划路线 <svg><use href="#i-route"/></svg></button>
+      </div>
+      <div id="missionWorkspace">
+      <div class="flight-stage">
+        <div class="mission-title">
+          <h1><button id="missionPicker" aria-label="任务列表" aria-haspopup="dialog">Mission <em id="missionNo">01</em><span class="round"><svg><use href="#i-down"/></svg></span></button></h1>
+          <div class="meta"><span id="missionLabel"></span><i></i><span id="missionPlot"></span></div>
+        </div>
+        <div class="flight-tools">
+          <button class="glass" id="missionLog" title="任务记录"><svg><use href="#i-data"/></svg>任务记录</button>
+          <button class="solid" id="newMission" title="新建任务"><svg><use href="#i-plus"/></svg>新建任务</button>
+        </div>
+        <div class="flight-view">
+          <canvas id="reliefCanvas" width="1672" height="941" aria-hidden="true"></canvas>
+          <canvas id="ride" width="1672" height="941" aria-label="三维小车和巡田路径，拖动旋转视角"></canvas>
+        </div>
+        <div class="vehicle-label"><button class="glass" id="roverMode" aria-haspopup="dialog"><i class="signal"></i><span id="roverLabel">网页模拟</span><svg><use href="#i-down"/></svg></button><b id="flightPhase"></b></div>
+        <div class="terrain-tools">
+          <div id="elevationScale" hidden><span></span><i></i><span></span></div>
+          <div>
+            <button id="terrainLayer" class="glass" aria-pressed="false" title="切换高程着色和作物外观"><svg><use href="#i-mountain"/></svg><span>高程图</span></button>
+            <button id="resetFlight" class="glass round" title="重置视角" aria-label="重置视角"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="flight-caption">
+        <span id="missionOrigin">模拟巡田</span>
+        <span id="terrainHint"></span>
+      </div>
+      <section class="glass flight-panel" aria-label="巡田进度与播放控制">
+        <div id="roverBar" hidden>
+          <div class="instruments">
+            <span><svg><use href="#i-pin"/></svg><b id="coordinates">—</b></span>
+            <span>含水率 <b id="liveMoisture">—</b></span>
+            <span>土温 <b id="liveTemp">—</b></span>
+            <span>电量 <b id="liveBattery">—</b></span>
+          </div>
+          <div class="rover-controls">
+            <button id="obstacle" title="在前方非采样格放置一处障碍"><svg><use href="#i-warning"/></svg>模拟障碍</button>
+            <button id="stopRover" title="结束本次任务并保留已有采样">结束任务</button>
+          </div>
+          <p role="status" id="rerouteNote" hidden></p>
+        </div>
+        <div class="flight-stats">
+          <div><small>任务进度</small><strong id="flightPercent"></strong></div>
+          <div><small>已采样</small><strong id="flightCount"></strong></div>
+          <div><small>行驶里程</small><strong id="flightMeters"></strong></div>
+          <div class="terrain-profile">
+            <div class="bar"><small>沿途高程</small><span id="flightZ"></span></div>
+            <svg id="profile" viewBox="0 0 300 46" preserveAspectRatio="none" role="img" aria-label="沿路线的实际模拟高程剖面"></svg>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="runMission" class="solid"></button>
+          <span id="clock"></span>
+          <input id="playhead" type="range" min="0" value="0" step="any" aria-label="回放时间">
+          <span id="duration"></span>
+          <select id="timeScale" aria-label="模拟倍率"><option value="1">1×</option><option value="4">4×</option><option selected value="8">8×</option><option value="16">16×</option><option value="32">32×</option><option value="64">64×</option></select>
+        </div>
+      </section>
+      </div>
+    </section>
+
+    <section id="analysis" class="page" aria-labelledby="analysisTab" hidden>
+      <div class="bar page-title">
+        <div><h1>Field <em>Insights</em></h1><p class="context"></p></div>
+        <div class="survey-actions">
+          <button id="openCompare" class="glass" aria-haspopup="dialog"><svg><use href="#i-compare"/></svg>两次巡田对比</button>
+          <button id="export" class="solid"><svg><use href="#i-download"/></svg>导出分区建议</button>
+        </div>
+      </div>
+      <article class="report glass">
+        <div id="advice" class="pine"></div>
+        <div class="priority">
+          <div class="bar"><h2>优先复核分区</h2><span class="tag">TOP 05</span></div>
+          <div id="rank"></div>
+        </div>
+      </article>
+      <section id="recheck" class="glass reading" aria-label="分区补测" hidden>
+        <div class="bar">
+          <div><h2>待补测 · <span id="recheckCount"></span> 格</h2><p id="recheckNote"></p></div>
+          <button id="planRecheck" class="solid" disabled><svg><use href="#i-route"/></svg>生成补测任务</button>
+        </div>
+      </section>
+      <section class="glass reading" aria-label="模型解读">
+        <div class="bar">
+          <div><h2>模型解读</h2><p id="modelState"></p></div>
+          <div class="reading-actions">
+            <button id="openHub" class="glass"><svg><use href="#i-hub"/></svg>Model Hub</button>
+            <button id="interpret" class="solid" disabled><svg><use href="#i-insight"/></svg>生成模型解读</button>
+          </div>
+        </div>
+        <p aria-live="polite" id="explanation" hidden></p>
+        <button id="readReport" hidden>查看分析报告 <svg><use href="#i-arrow"/></svg></button>
+      </section>
+      <div class="method">
+        <h2>估算依据</h2><p id="mae"></p>
+        <details><summary>模型与参数</summary><div id="algorithm"></div></details>
+      </div>
+    </section>
+
+    <section id="records" class="page" aria-labelledby="recordsTab" hidden>
+      <div class="bar page-title">
+        <div><h1>Survey <em>Log</em></h1><p class="context"></p></div>
+        <div class="survey-actions">
+          <button id="openReplay" class="glass" aria-haspopup="dialog"><svg><use href="#i-play"/></svg>数据回放</button>
+          <button id="add" class="solid"><svg><use href="#i-plus"/></svg>录入采样</button>
+        </div>
+      </div>
+      <div class="glass ledger">
+        <div class="bar"><h2>采样记录 <span id="rowCount"></span></h2><button id="changeSurvey">选择采样批次 <svg><use href="#i-down"/></svg></button></div>
+        <div class="scroll"><table>
+          <thead><tr><th>顺序</th><th>点位编号</th><th>采样时间（本地）</th><th>坐标 (m)</th><th>体积含水率</th><th>扩展数据</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <p id="recordNote"></p>
+      </div>
+    </section>
+    <section id="reports" class="page" aria-labelledby="reportsTab" hidden>
+      <div class="bar page-title">
+        <div><h1>Field <em>Report</em></h1><p class="context"></p></div>
+        <button id="printReport" class="solid"><svg><use href="#i-doc"/></svg>打印报告</button>
+      </div>
+      <article class="glass paper">
+        <div class="bar report-head"><strong>Aqua System　/　分析报告</strong><span id="reportDate"></span></div>
+        <div class="report-grid">
+          <div class="brief">
+            <div class="tag">01　/　SURVEY</div>
+            <h2 id="reportHeadline"></h2>
+            <p id="reportSummary"></p>
+            <dl id="reportFigures"></dl>
+            <p id="reportValidation"></p>
+          </div>
+          <div class="risk-print">
+            <div class="bar"><div class="tag">02　/　RISK MAP</div><button id="inspectRisk">查看分区 <svg><use href="#i-arrow"/></svg></button></div>
+            <div id="reportMap" aria-label="分区风险分布"></div>
+            <div id="reportLegend"></div>
+          </div>
+        </div>
+        <div class="report-model">
+          <div class="bar"><h2>模型解读</h2><button id="goInterpret">前往智能分析 <svg><use href="#i-arrow"/></svg></button></div>
+          <p id="reportText"></p><small id="reportSource"></small>
+        </div>
+        <footer>空间 kNN 估算　·　待补测分区未计入水量　·　仅供人工复核</footer>
+      </article>
+    </section>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <dialog id="surveyDesk" aria-labelledby="deskTitle">
+    <div class="desk-top">
+      <h2 id="deskTitle">Survey <em id="deskWord">Replay</em></h2>
+      <div class="glass segment" id="deskTabs" role="group" aria-label="采样工具">
+        <button id="replayTab" aria-pressed="true"><svg><use href="#i-play"/></svg>数据回放</button>
+        <button id="compareTab" aria-pressed="false"><svg><use href="#i-compare"/></svg>巡田对比</button>
+      </div>
+      <button id="closeDesk" class="round glass" aria-label="关闭采样工具"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="desk-field" id="deskField"></p>
+    <div class="desk-sources">
+      <label><b>A</b><select id="surveyA" aria-label="巡田 A"></select></label>
+      <button class="round glass" id="swapPair" title="交换 A 和 B" aria-label="交换 A 和 B"><svg><use href="#i-swap"/></svg></button>
+      <label id="secondSource"><b>B</b><select id="surveyB" aria-label="巡田 B"></select></label>
+      <button id="importSurvey" class="solid"><svg><use href="#i-plus"/></svg>导入日志</button>
+      <input type="file" id="surveyFile" accept=".csv,.json" hidden>
+    </div>
+    <p id="deskStatus" role="status" hidden></p>
+    <p id="deskError" role="alert" hidden></p>
+    <label id="pairConfirm" hidden><input type="checkbox" id="sameBasis">部分记录缺少田地、探深或标定信息。我已确认两次采样的地块、原点、轴向、插深和标定方式一致。</label>
+    <div class="desk-body" id="deskBody" hidden>
+      <div class="desk-map">
+        <div class="map-caption"><span id="deskMode"></span><span id="deskBadge"></span></div>
+        <section id="replayPanel" aria-label="按时间回放采样点">
+          <svg id="samplingPlot" viewBox="-14 -14 628 428" role="img" aria-label="采样位置与先后次序"></svg>
+          <p class="desk-key">虚线表示采样顺序，圆点表示探针落点</p>
+        </section>
+        <section id="deltaPanel" aria-label="体积含水率变化图" hidden>
+          <div id="deltaMap"></div>
+          <div class="desk-key delta-key"><span>降低 −</span><i></i><span>升高 +</span><i class="gap-cell"></i>缺测</div>
+        </section>
+      </div>
+      <div class="desk-details">
+        <section id="pointFacts">
+          <p id="stepLabel"></p>
+          <strong id="readVwc"></strong>
+          <p>体积含水率</p>
+          <dl id="sampleFacts"></dl>
+        </section>
+        <section id="deltaFacts" hidden>
+          <p>平均含水率变化 · B − A</p>
+          <strong id="meanChange"></strong>
+          <p>个百分点</p>
+          <dl id="pairFacts"></dl>
+          <div id="cellChange" aria-live="polite"></div>
+        </section>
+      </div>
+      <div id="replayControls">
+        <button id="startReplay" class="solid"></button>
+        <button id="prevSample" aria-label="上一条读数"><svg><use href="#i-step"/></svg></button>
+        <span id="replayTime"></span>
+        <input type="range" id="replaySeek" min="0" step="any" aria-label="采样时间轴">
+        <span id="replayLength"></span>
+        <button id="nextSample" aria-label="下一条读数"><svg><use href="#i-step"/></svg></button>
+        <select id="replaySpeed" aria-label="回放倍速"><option value="1">1×</option><option value="8">8×</option><option value="32">32×</option><option value="128" selected>128×</option><option value="512">512×</option></select>
+      </div>
+      <p id="compareNote" hidden></p>
+    </div>
+    <div class="desk-bottom">
+      <p id="deskTip"></p>
+      <button id="downloadSurvey"><svg><use href="#i-download"/></svg>示例 CSV</button>
+      <button id="storeSurvey" class="solid" hidden>保存批次</button>
+    </div>
+  </dialog>
+  <dialog id="preferences" class="mission-sheet" aria-labelledby="prefTitle">
+    <div class="bar"><h2 id="prefTitle">设置</h2><button id="closePreferences" class="round glass" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div>
+    <h3>平台 · System</h3>
+    <button id="modelSettings" class="setting-row"><svg><use href="#i-hub"/></svg><span>模型配置<small id="modelBrief"></small></span><svg><use href="#i-arrow"/></svg></button>
+    <button id="deviceSettings" class="setting-row"><svg><use href="#i-link"/></svg><span>巡田设备<small id="deviceBrief">网页模拟 · 查看无线联调方式</small></span><svg><use href="#i-arrow"/></svg></button>
+    <button id="toggleDemo" class="setting-row"><svg><use href="#i-play"/></svg><span>进入演示模式<small>使用初始样例，刷新即重置，保留原工作区</small></span><svg><use href="#i-arrow"/></svg></button>
+    <h3 id="prefField"></h3>
+    <button id="settings" class="setting-row"><svg><use href="#i-tune"/></svg><span>分析算法与参数<small id="algoBrief"></small></span><svg><use href="#i-arrow"/></svg></button>
+    <button id="source" class="setting-row"><svg><use href="#i-data"/></svg><span>采样数据来源<small id="sourceBrief"></small></span><svg><use href="#i-arrow"/></svg></button>
+    <button id="heightSettings" class="setting-row"><svg><use href="#i-mountain"/></svg><span>2.5D 地形与高程<small id="heightBrief"></small></span><svg><use href="#i-arrow"/></svg></button>
+    <button id="designSettings" class="setting-row"><svg><use href="#i-edit"/></svg><span>地块设计与路线<small>拼田、标记禁行区，自动或手动规划</small></span><svg><use href="#i-arrow"/></svg></button>
+    <details class="nav-guide"><summary>第一次使用？查看操作顺序</summary><p>先从顶部选择或创建田地。总览管理田界与高程，任务中心运行模拟巡田。使用本机服务时，可在任务记录中选用本次样本，再看智能分析和报告。模拟样本不会写进实测数据库。</p></details>
+  </dialog>
+  <dialog id="deviceDialog" class="mission-sheet" aria-labelledby="deviceTitle">
+    <div class="bar"><h2 id="deviceTitle"><small class="eyebrow">巡田设备</small>Rover <em>Link</em></h2><button id="closeDevice" class="round glass" aria-label="关闭设备选择"><svg><use href="#i-close"/></svg></button></div>
+    <p class="mission-note">运动与采样均为模拟，不驱动底盘，不写入实测批次。</p>
+    <div id="rdkPanel">
+      <button id="rdkMode" class="setting-row"><svg><use href="#i-link"/></svg><span>RDK X5 无线联调<small id="rdkStatus">查看部署步骤与连接方式</small></span><svg><use id="rdkMark" href="#i-arrow"/></svg></button>
+      <button id="rdkAction" class="solid" aria-describedby="rdkMessage" disabled hidden>检查连接</button>
+      <div id="rdkProgress" hidden>
+        <ol id="rdkSteps"><li>识别设备</li><li>部署程序</li><li>启动服务</li><li>接收数据</li></ol>
+        <p id="rdkMessage" role="status">连接小车 Wi-Fi 后，点击「连接小车」。</p>
+        <div id="rdkCredential" hidden>
+          <span id="rdkCredentialNote" role="status"></span>
+          <button id="rdkForget" type="button" disabled>忘记密码</button>
+        </div>
+      </div>
+    </div>
+    <button id="pythonMode" class="setting-row"><svg><use href="#i-box"/></svg><span>独立模拟车 · SIM-01<small id="deviceStatus"></small></span><svg><use href="#i-check"/></svg></button>
+    <button id="webMode" class="setting-row"><svg><use href="#i-rover"/></svg><span>网页模拟<small>在浏览器中演练与回放，保留原有进度</small></span><svg><use href="#i-check"/></svg></button>
+    <p class="mission-note" id="deviceGuide"></p>
+    <details class="nav-guide" id="rdkGuide"><summary>手动部署与连接 RDK X5</summary>
+      <p>01　Mac 连上小车热点。首次在包含 aqua-rdk 的目录里复制文件，将用户名和无线地址替换为交接单里的信息。</p>
+      <code>scp -r ./aqua-rdk 用户名@无线地址:./</code>
+      <p>在 RDK Studio 板端终端启动程序，保持窗口打开。</p>
+      <code>cd ~/aqua-rdk &amp;&amp; python3 rdk_agent.py</code>
+      <p>02　Mac 另开终端，用交接单的用户名与无线地址建立隧道。保持此窗口打开。</p>
+      <code id="tunnelCommand">ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:18765:127.0.0.1:18765 用户名@无线地址</code>
+      <p>03　若本机还未开启无线联调，请在 Mac 的 Aqua-System 目录激活项目虚拟环境，启动平台。</p>
+      <code id="rdkCommand">python3 server.py --rover-port 8765 --rdk-port 18765</code>
+      <p>刷新页面，等到最近收包时间持续更新，再到任务中心下发任务。断线重连后需手动继续。</p>
+    </details>
+    <details class="nav-guide"><summary>如何连接独立模拟车？</summary><p>在 Aqua-System 目录的 Python 虚拟环境中安装通信依赖，分别在两个终端中启动平台和模拟车。</p>
+      <code>python3 -m pip install -r requirements-rover.txt</code>
+      <code>python3 server.py --rover-port 8765</code>
+      <code>python3 sim_rover.py --port 8765</code>
+      <p>在浏览器打开本机平台，进入任务中心，点击「下发任务」。</p>
+    </details>
+  </dialog>
+  <dialog id="elevationDialog" class="mission-sheet" aria-labelledby="elevationTitle">
+    <div class="bar terrain-head">
+      <h2 id="elevationTitle"><small class="eyebrow">地形建模 · 2.5D</small>Terrain <em>Lab</em></h2>
+      <p id="elevationField"></p>
+      <button id="closeElevation" class="round glass" aria-label="关闭地形导入"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="height-map" id="heightMap">
+      <div class="height-top">
+        <span id="heightBadge"></span>
+        <div class="segment glass" id="heightViews" role="group" aria-label="地形预览方式">
+          <button id="viewCloud" aria-pressed="false" disabled>点云</button>
+          <button id="viewHeight" aria-pressed="false" disabled>高程</button>
+          <button id="viewTerrain" aria-pressed="true">地块</button>
+        </div>
+      </div>
+      <canvas id="heightCanvas" width="1254" height="706" aria-label="拖动旋转地形预览"></canvas>
+      <span id="heightInfo" role="status"></span>
+    </div>
+    <dl id="cloudStats" hidden>
+      <div><dt>田内点数</dt><dd id="cloudCount"></dd></div>
+      <div><dt>节点覆盖</dt><dd id="cloudCoverage"></dd></div>
+      <div><dt>插值补点</dt><dd id="cloudFilled"></dd></div>
+      <div><dt>地面高差</dt><dd id="cloudRange"></dd></div>
+    </dl>
+    <div id="cloudDrop">
+      <button id="browseCloud"><svg><use href="#i-scan"/></svg><span>导入扫描点云<small>选择或拖入 PLY、XYZ、TXT、CSV</small></span></button>
+      <button id="sampleCloud" class="glass"><svg><use href="#i-play"/></svg>试用模拟点云</button>
+      <input type="file" id="cloudFile" accept=".xyz,.txt,.csv,.ply" hidden>
+    </div>
+    <p id="elevationError" role="alert" hidden></p>
+    <div class="height-actions">
+      <button id="browseHeight"><svg><use href="#i-data"/></svg>导入高程网格 CSV</button>
+      <button id="downloadElevation"><svg><use href="#i-download"/></svg>下载本田示例</button>
+      <input type="file" id="heightFile" accept=".csv,text/csv" hidden>
+    </div>
+    <details class="mission-note height-spec">
+      <summary>坐标、格式与地面估算说明</summary>
+      <p id="heightGuide"></p>
+      <p>点云支持 XYZ、TXT、CSV（前三列 x y z）或纯顶点 PLY 1.0（文本、小端二进制）。最多 50 万点、24 MiB。LAS、LAZ 和网格模型请先转换。</p>
+      <p>局部低分位估计地面，橙点表示小范围插值。节点覆盖指有足够邻近扫描点支持的田内节点比例，不代表精度。密集作物可能遮住地面，请核对高程。</p>
+      <p>已有规则网格可直接导入 CSV。首行 x,y,z，包含画布四角和全部行列交点，最多 4096 点、512 KiB。</p>
+      <button id="downloadCloud"><svg><use href="#i-download"/></svg>下载模拟点云 XYZ</button>
+    </details>
+    <p class="mission-note" id="heightScope"></p>
+    <div class="height-save">
+      <button id="clearElevation" hidden>移除本田高程</button>
+      <button id="exportHeight" hidden><svg><use href="#i-download"/></svg>导出网格</button>
+      <button id="saveElevation" class="solid" disabled>应用到当前田地</button>
+    </div>
+  </dialog>
+  <dialog id="fleet" class="mission-sheet" aria-labelledby="fleetTitle">
+    <div class="bar"><h2 id="fleetTitle">本田任务</h2><button class="round glass" aria-label="关闭任务列表" id="closeFleet"><svg><use href="#i-close"/></svg></button></div>
+    <div id="missionList"></div>
+    <button id="addMission" class="solid wide"><svg><use href="#i-plus"/></svg>新建任务</button>
+  </dialog>
+  <dialog id="missionEditor" class="mission-sheet" aria-labelledby="newTitle">
+    <div class="bar"><h2 id="newTitle"><small class="eyebrow">新建任务</small>New <em>Mission</em></h2><button class="round glass" aria-label="取消创建" id="closeMission"><svg><use href="#i-close"/></svg></button></div>
+    <form id="missionForm">
+      <label>任务名称<input id="missionName" maxlength="28" required autocomplete="off"></label>
+      <div class="locked-field">当前田地 <b id="missionField"></b></div>
+      <label>采样路线<select id="missionRoute"><option value="saved">沿用地块路线</option><option value="auto">自动扫行 · 每 4 格</option></select></label>
+      <label>地形数据<select id="relief"><option value="imported">本田导入高程</option><option value="rolling">模拟 · 缓丘</option><option value="ridge">模拟 · 山脊</option><option value="flat">模拟 · 平地</option></select></label>
+      <button type="button" id="missionElevation"><svg><use href="#i-mountain"/></svg>导入点云或高程</button>
+      <div class="terrain-swatch"><canvas width="836" height="471" id="reliefPreview" aria-label="高程模型预览"></canvas><div id="previewHeights"></div></div>
+      <p class="mission-note">任务独立保存地形与路线。全程使用模拟读数，不向实车发送指令。</p>
+      <p id="missionError" role="alert" hidden></p>
+      <button type="submit" id="createMission" class="solid wide">创建模拟任务 <svg><use href="#i-arrow"/></svg></button>
+    </form>
+  </dialog>
+  <dialog id="flightLog" class="mission-sheet" aria-labelledby="logTitle">
+    <div class="bar"><h2 id="logTitle"><small class="eyebrow">任务记录</small>Mission <em>Log</em></h2><button class="round glass" id="closeLog" aria-label="关闭任务记录"><svg><use href="#i-close"/></svg></button></div>
+    <p id="logContext"></p>
+    <p class="mission-note" id="missionResult"></p>
+    <div class="log-table"><table><thead><tr><th>采样时间</th><th>分区</th><th>高程</th><th>含水率</th></tr></thead><tbody id="flightSamples"></tbody></table></div>
+    <p class="mission-note">数据来自模拟器，仅供联调。导出包含完整路径、当前位姿和已采样读数。</p>
+    <button id="useMissionSamples" class="solid wide">用本次采样查看分析与报告 <svg><use href="#i-arrow"/></svg></button>
+    <button id="exportMission" class="glass wide"><svg><use href="#i-download"/></svg>导出任务 JSON</button>
+  </dialog>
+  <dialog id="hub" aria-labelledby="hubTitle">
+    <div class="bar">
+      <h2 id="hubTitle"><small class="eyebrow">模型配置</small>Model <em>Hub</em></h2>
+      <button class="round glass" id="closeHub" aria-label="关闭模型配置"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="offlineHub" hidden>离线文件仅供预览。请在本机运行 python3 server.py，再到 <a href="http://127.0.0.1:8000/">本机平台</a> 配置和测试模型。</div>
+    <form id="modelForm" autocomplete="off" hidden>
+      <fieldset id="hubFields">
+        <div class="segment glass" role="group" aria-label="部署位置">
+          <button type="button" id="localMode" aria-pressed="true"><svg><use href="#i-box"/></svg>本机模型</button>
+          <button type="button" id="cloudMode" aria-pressed="false"><svg><use href="#i-hub"/></svg>云端 API</button>
+        </div>
+        <div class="hub-grid">
+          <label>服务 <select id="provider"></select></label>
+          <label>模型 ID<input id="modelId" maxlength="160" spellcheck="false" required></label>
+        </div>
+        <label>服务地址　Base URL<input id="modelBase" type="url" maxlength="200" spellcheck="false" required></label>
+        <label>API Key<input id="modelKey" type="password" maxlength="2048" autocomplete="new-password"></label>
+        <p id="hubHelp"></p>
+        <p class="hub-note">配置仅保存在本机服务内存中，重启后清除。测试会请求一次简短回复，不发送田间数据。</p>
+        <div class="bar hub-actions">
+          <button type="button" id="clearModel" hidden>断开模型</button>
+          <button type="submit" class="glass" id="testModel">测试连接</button>
+          <button type="submit" class="solid" id="saveModel"><svg><use href="#i-check"/></svg>保存并启用</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="hubStatus" role="status" aria-live="polite" hidden></p>
+  </dialog>
+  <dialog id="fieldPicker" aria-labelledby="pickerTitle">
+    <div class="bar"><h2 id="pickerTitle">切换田地</h2><button id="closePicker" class="round" aria-label="关闭地块列表"><svg><use href="#i-close"/></svg></button></div>
+    <div id="fieldList"></div>
+    <p id="pickerError" role="alert" hidden></p>
+    <button id="unlinkSurvey" class="glass wide" hidden>解除批次关联并打开地块</button>
+    <p class="picker-note">新建田地</p>
+    <div class="new-options">
+      <button id="newField" class="glass"><svg><use href="#i-plus"/></svg>手动拼田</button>
+      <button id="autoField" class="solid"><svg><use href="#i-focus"/></svg>自动建模</button>
+    </div>
+  </dialog>
+  <dialog id="mapping" aria-labelledby="mappingTitle">
+    <div class="bar">
+      <h2 id="mappingTitle"><small class="eyebrow">自动建模</small>Field <em>Scan</em></h2>
+      <button id="closeMapping" class="round glass" aria-label="关闭自动建模"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="scan-tools">
+      <label>边界轨迹
+        <select id="boundaryType">
+          <option value="0">模拟 · L 形田</option>
+          <option value="1">模拟 · 中央水塘</option>
+          <option value="2">模拟 · 斜边田</option>
+        </select>
+      </label>
+      <button id="importTrack" class="glass"><svg><use href="#i-data"/></svg>导入田界 CSV</button>
+      <input type="file" id="trackFile" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="survey-sheet">
+      <svg id="boundaryMap" viewBox="0 0 640 400" role="img" aria-label="采集轨迹和生成的网格边界"></svg>
+      <div class="trace-key"><span>轨迹点</span><span>保留田格</span><span>禁区</span></div>
+    </div>
+    <div id="boundaryStats"></div>
+    <p id="mappingError" role="alert" hidden></p>
+    <p class="mission-note">田界用 x,y 描述平面轮廓。保存地块后，可在总览用「地形导入」导入扫描点云或高程网格。</p>
+    <details id="csvGuide"><summary>田界格式与示例下载</summary>
+      <p>首行 x,y，每行一个点，向右为 X 正向、向下为 Y 正向。先绕田界一圈，再逐圈记录禁区，空行分隔，首尾闭合。最多 4096 点。经纬度请先投影成米。</p>
+      <button id="exampleCSV">下载模拟轨迹示例 <svg><use href="#i-download"/></svg></button>
+    </details>
+    <div class="bar scan-bottom"><p>保留原轮廓，按 12 × 8 格生成裸土。<br>触及禁区的格子将留空。</p>
+      <button id="useBoundary" class="solid">生成地块 <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="studio" aria-labelledby="studioTitle">
+    <div class="bar studio-top">
+      <h2 id="studioTitle"><small class="eyebrow">地块设计</small>Field <em>Studio</em></h2>
+      <div class="studio-nav segment glass" aria-label="设计步骤">
+        <button id="paintMode" aria-pressed="true"><svg><use href="#i-map"/></svg>拼田</button>
+        <button id="planMode" aria-pressed="false"><svg><use href="#i-route"/></svg>规划路线</button>
+        <button id="previewMode" aria-pressed="false"><svg><use href="#i-box"/></svg>3D 预览</button>
+      </div>
+      <button id="closeStudio" class="round glass" aria-label="取消编辑"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="studio-info">
+      <label>地块名称<input id="modelName" maxlength="24" placeholder="输入名称" required></label>
+      <label>画布宽 (m)<input id="modelWidth" type="number" min=".01" max="10000" step="any" required></label>
+      <label>画布高 (m)<input id="modelHeight" type="number" min=".01" max="10000" step="any" required></label>
+      <div class="studio-tools">
+        <button id="undoEdit"><svg><use href="#i-undo"/></svg>撤销</button>
+        <button id="clearEdit">清空画布</button>
+      </div>
+    </div>
+    <div id="workspace">
+      <div class="draft-view">
+        <div id="boardWrap">
+          <div id="colAxis" class="board-axis" aria-hidden="true"></div>
+          <div id="rowAxis" class="board-axis" aria-hidden="true"></div>
+          <div id="board" aria-label="地块画布，12 列 8 行"></div>
+          <svg id="routeSketch" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div id="previewWrap" hidden>
+          <canvas id="previewCanvas" width="1672" height="941" aria-label="三维地块，拖动旋转"></canvas>
+          <svg id="previewRoute" viewBox="0 0 1672 941" aria-hidden="true"></svg>
+          <button id="resetPreview" class="glass"><svg><use href="#i-refresh"/></svg>重置视角</button>
+        </div>
+      </div>
+      <div class="studio-side">
+        <div id="materials">
+          <h3>地块素材</h3>
+          <div id="palette"></div>
+          <button id="fillField" class="glass">铺满画布</button>
+        </div>
+        <div id="itinerary" hidden>
+          <div class="plan-options">
+            <label>扫行方向<select id="rowDirection"><option value="auto">自动择短</option><option value="row">横向</option><option value="column">纵向</option></select></label>
+            <label>采样间隔<select id="sampleStep"><option value="2">每 2 格</option><option value="4" selected>每 4 格</option><option value="8">每 8 格</option><option value="1">逐格</option></select></label>
+          </div>
+          <div class="route-actions">
+            <button id="autoPlan" class="solid"><svg><use href="#i-route"/></svg>自动规划</button>
+            <button id="avoid" class="glass" aria-pressed="false">标禁行</button>
+          </div>
+          <div class="bar stop-count"><h3>途经点 <span id="waypointCount"></span></h3><small id="routeCoverage"></small></div>
+          <div id="stops"></div>
+        </div>
+        <div id="composition" hidden>
+          <h3>种植面积</h3>
+          <div id="cropAreas"></div>
+        </div>
+        <p id="studioHint"></p>
+      </div>
+    </div>
+    <p id="studioError" role="alert" hidden></p>
+    <div class="bar studio-bottom">
+      <div id="studioStats"></div>
+      <button id="saveField" class="solid"><svg><use href="#i-check"/></svg>保存地块</button>
+    </div>
+    <span id="dragTile" hidden></span>
+  </dialog>
+  <dialog id="modal" aria-labelledby="caption">
+    <form id="form">
+      <div class="bar"><h2 id="caption"></h2><button type="button" id="close" class="round" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+      <div id="fields"></div>
+      <p role="alert" id="message"></p>
+      <button class="solid wide" id="submit">确认</button>
+    </form>
+  </dialog>
+  <script type="application/json" id="demoData">
+    {"defaults":{"width":60,"height":40,"target":25,"depth":200,"efficiency":0.8,"rain":0},"demo":[
+      {"id":"D01","time":"2026-12-13T01:00:00.000Z","x":5,"y":5,"moisture":13},
+      {"id":"D02","time":"2026-12-13T01:02:00.000Z","x":15,"y":5,"moisture":15},
+      {"id":"D03","time":"2026-12-13T01:04:00.000Z","x":25,"y":5,"moisture":17},
+      {"id":"D04","time":"2026-12-13T01:06:00.000Z","x":35,"y":5,"moisture":21},
+      {"id":"D05","time":"2026-12-13T01:08:00.000Z","x":45,"y":5,"moisture":24},
+      {"id":"D06","time":"2026-12-13T01:10:00.000Z","x":55,"y":5,"moisture":26},
+      {"id":"D07","time":"2026-12-13T01:12:00.000Z","x":55,"y":15,"moisture":28},
+      {"id":"D08","time":"2026-12-13T01:14:00.000Z","x":45,"y":15,"moisture":26},
+      {"id":"D09","time":"2026-12-13T01:16:00.000Z","x":35,"y":15,"moisture":23},
+      {"id":"D10","time":"2026-12-13T01:18:00.000Z","x":25,"y":15,"moisture":19},
+      {"id":"D11","time":"2026-12-13T01:20:00.000Z","x":15,"y":15,"moisture":16},
+      {"id":"D12","time":"2026-12-13T01:22:00.000Z","x":5,"y":15,"moisture":15},
+      {"id":"D13","time":"2026-12-13T01:24:00.000Z","x":5,"y":25,"moisture":18},
+      {"id":"D14","time":"2026-12-13T01:26:00.000Z","x":15,"y":25,"moisture":19},
+      {"id":"D15","time":"2026-12-13T01:28:00.000Z","x":25,"y":25,"moisture":22},
+      {"id":"D16","time":"2026-12-13T01:30:00.000Z","x":35,"y":25,"moisture":26},
+      {"id":"D17","time":"2026-12-13T01:32:00.000Z","x":45,"y":25,"moisture":28},
+      {"id":"D18","time":"2026-12-13T01:34:00.000Z","x":55,"y":25,"moisture":30},
+      {"id":"D19","time":"2026-12-13T01:36:00.000Z","x":55,"y":35,"moisture":32},
+      {"id":"D20","time":"2026-12-13T01:38:00.000Z","x":45,"y":35,"moisture":29},
+      {"id":"D21","time":"2026-12-13T01:40:00.000Z","x":35,"y":35,"moisture":27},
+      {"id":"D22","time":"2026-12-13T01:42:00.000Z","x":25,"y":35,"moisture":25},
+      {"id":"D23","time":"2026-12-13T01:44:00.000Z","x":15,"y":35,"moisture":23},
+      {"id":"D24","time":"2026-12-13T01:46:00.000Z","x":5,"y":35,"moisture":21}
+    ],
+    "follow":[
+      {"id":"R01","time":"2026-12-15T01:00:00.000Z","x":5,"y":5,"moisture":21},
+      {"id":"R02","time":"2026-12-15T01:02:00.000Z","x":15,"y":5,"moisture":21},
+      {"id":"R03","time":"2026-12-15T01:04:00.000Z","x":25,"y":5,"moisture":22},
+      {"id":"R04","time":"2026-12-15T01:06:00.000Z","x":35,"y":5,"moisture":23},
+      {"id":"R05","time":"2026-12-15T01:08:00.000Z","x":45,"y":5,"moisture":25},
+      {"id":"R06","time":"2026-12-15T01:10:00.000Z","x":55,"y":5,"moisture":25},
+      {"id":"R07","time":"2026-12-15T01:12:00.000Z","x":55,"y":15,"moisture":26},
+      {"id":"R08","time":"2026-12-15T01:14:00.000Z","x":45,"y":15,"moisture":24},
+      {"id":"R09","time":"2026-12-15T01:16:00.000Z","x":35,"y":15,"moisture":25},
+      {"id":"R10","time":"2026-12-15T01:18:00.000Z","x":25,"y":15,"moisture":25},
+      {"id":"R11","time":"2026-12-15T01:20:00.000Z","x":15,"y":15,"moisture":21},
+      {"id":"R12","time":"2026-12-15T01:22:00.000Z","x":5,"y":15,"moisture":21},
+      {"id":"R13","time":"2026-12-15T01:24:00.000Z","x":5,"y":25,"moisture":23},
+      {"id":"R14","time":"2026-12-15T01:26:00.000Z","x":15,"y":25,"moisture":22},
+      {"id":"R15","time":"2026-12-15T01:28:00.000Z","x":25,"y":25,"moisture":23},
+      {"id":"R16","time":"2026-12-15T01:30:00.000Z","x":35,"y":25,"moisture":25},
+      {"id":"R17","time":"2026-12-15T01:32:00.000Z","x":45,"y":25,"moisture":26},
+      {"id":"R18","time":"2026-12-15T01:34:00.000Z","x":55,"y":25,"moisture":26},
+      {"id":"R19","time":"2026-12-15T01:36:00.000Z","x":55,"y":35,"moisture":29},
+      {"id":"R20","time":"2026-12-15T01:38:00.000Z","x":45,"y":35,"moisture":28},
+      {"id":"R21","time":"2026-12-15T01:40:00.000Z","x":35,"y":35,"moisture":28},
+      {"id":"R22","time":"2026-12-15T01:42:00.000Z","x":25,"y":35,"moisture":27},
+      {"id":"R23","time":"2026-12-15T01:44:00.000Z","x":15,"y":35,"moisture":26},
+      {"id":"R24","time":"2026-12-15T01:46:00.000Z","x":5,"y":35,"moisture":25}
+    ]}
+  </script>
+  <script type="application/json" id="followPreview">{"cells":[[2.5,2.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[7.5,2.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[12.5,2.5,21.056818181818183,"medium",9.857954545454541,246.4488636363635,3.5355339059327378,4],[17.5,2.5,21.147727272727273,"medium",9.630681818181815,240.76704545454535,3.5355339059327378,4],[22.5,2.5,22.079545454545453,"medium",7.301136363636367,182.52840909090918,3.5355339059327378,4],[27.5,2.5,22.261363636363637,"medium",6.846590909090908,171.1647727272727,3.5355339059327378,4],[32.5,2.5,23.079545454545453,"medium",4.801136363636367,120.02840909090918,3.5355339059327378,4],[37.5,2.5,23.352272727272727,"medium",4.119318181818183,102.98295454545459,3.5355339059327378,4],[42.5,2.5,24.647727272727273,"medium",0.8806818181818166,22.017045454545414,3.5355339059327378,4],[47.5,2.5,24.829545454545453,"medium",0.42613636363636687,10.653409090909172,3.5355339059327378,4],[52.5,2.5,25.013550135501355,"low",0.0,0.0,3.5355339059327378,4],[57.5,2.5,25.030927835051546,"low",0.0,0.0,3.5355339059327378,4],[2.5,7.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[7.5,7.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[12.5,7.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[17.5,7.5,21.426470588235293,"medium",8.933823529411766,223.34558823529417,3.5355339059327378,4],[22.5,7.5,22.191176470588236,"medium",7.022058823529411,175.5514705882353,3.5355339059327378,4],[27.5,7.5,22.75,"medium",5.625,140.625,3.5355339059327378,4],[32.5,7.5,23.279411764705884,"medium",4.30147058823529,107.53676470588225,3.5355339059327378,4],[37.5,7.5,23.602941176470587,"medium",3.4926470588235325,87.31617647058832,3.5355339059327378,4],[42.5,7.5,24.602941176470587,"medium",0.9926470588235325,24.816176470588314,3.5355339059327378,4],[47.5,7.5,24.941176470588236,"medium",0.14705882352941124,3.676470588235281,3.5355339059327378,4],[52.5,7.5,25.058823529411764,"low",0.0,0.0,3.5355339059327378,4],[57.5,7.5,25.10569105691057,"low",0.0,0.0,3.5355339059327378,4],[2.5,12.5,21.113636363636363,"medium",9.715909090909092,242.8977272727273,3.5355339059327378,4],[7.5,12.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[12.5,12.5,21.0,"medium",10.0,250.0,3.5355339059327378,4],[17.5,12.5,21.602941176470587,"medium",8.492647058823533,212.31617647058835,3.5355339059327378,4],[22.5,12.5,23.779411764705884,"medium",3.05147058823529,76.28676470588225,3.5355339059327378,4],[27.5,12.5,24.455882352941178,"medium",1.3602941176470562,34.00735294117641,3.5355339059327378,4],[32.5,12.5,24.514705882352942,"medium",1.213235294117645,30.330882352941124,3.5355339059327378,4],[37.5,12.5,24.602941176470587,"medium",0.9926470588235325,24.816176470588314,3.5355339059327378,4],[42.5,12.5,24.191176470588236,"medium",2.0220588235294112,50.55147058823528,3.5355339059327378,4],[47.5,12.5,24.470588235294116,"medium",1.32352941176471,33.08823529411775,3.5355339059327378,4],[52.5,12.5,25.529411764705884,"low",0.0,0.0,3.5355339059327378,4],[57.5,12.5,25.738636363636363,"low",0.0,0.0,3.5355339059327378,4],[2.5,17.5,21.295454545454547,"medium",9.261363636363633,231.53409090909082,3.5355339059327378,4],[7.5,17.5,21.33823529411765,"medium",9.154411764705879,228.86029411764696,3.5355339059327378,4],[12.5,17.5,21.279411764705884,"medium",9.30147058823529,232.53676470588226,3.5355339059327378,4],[17.5,17.5,21.808823529411764,"medium",7.977941176470589,199.4485294117647,3.5355339059327378,4],[22.5,17.5,23.985294117647058,"medium",2.536764705882355,63.419117647058876,3.5355339059327378,4],[27.5,17.5,24.735294117647058,"medium",0.661764705882355,16.544117647058876,3.5355339059327378,4],[32.5,17.5,24.852941176470587,"medium",0.36764705882353255,9.191176470588314,3.5355339059327378,4],[37.5,17.5,24.941176470588236,"medium",0.14705882352941124,3.676470588235281,3.5355339059327378,4],[42.5,17.5,24.470588235294116,"medium",1.32352941176471,33.08823529411775,3.5355339059327378,4],[47.5,17.5,24.676470588235293,"medium",0.8088235294117663,20.22058823529416,3.5355339059327378,4],[52.5,17.5,25.735294117647058,"low",0.0,0.0,3.5355339059327378,4],[57.5,17.5,25.829545454545453,"low",0.0,0.0,3.5355339059327378,4],[2.5,22.5,22.761363636363637,"medium",5.596590909090908,139.9147727272727,3.5355339059327378,4],[7.5,22.5,22.455882352941178,"medium",6.360294117647056,159.0073529411764,3.5355339059327378,4],[12.5,22.5,21.926470588235293,"medium",7.683823529411766,192.09558823529417,3.5355339059327378,4],[17.5,22.5,22.220588235294116,"medium",6.94852941176471,173.71323529411774,3.5355339059327378,4],[22.5,22.5,22.985294117647058,"medium",5.036764705882355,125.91911764705887,3.5355339059327378,4],[27.5,22.5,23.676470588235293,"medium",3.3088235294117667,82.72058823529417,3.5355339059327378,4],[32.5,22.5,24.735294117647058,"medium",0.661764705882355,16.544117647058876,3.5355339059327378,4],[37.5,22.5,25.058823529411764,"low",0.0,0.0,3.5355339059327378,4],[42.5,22.5,25.529411764705884,"low",0.0,0.0,3.5355339059327378,4],[47.5,22.5,25.735294117647058,"low",0.0,0.0,3.5355339059327378,4],[52.5,22.5,25.852941176470587,"low",0.0,0.0,3.5355339059327378,4],[57.5,22.5,26.170454545454547,"low",0.0,0.0,3.5355339059327378,4],[2.5,27.5,23.125,"medium",4.6875,117.1875,3.5355339059327378,4],[7.5,27.5,23.352941176470587,"medium",4.1176470588235325,102.94117647058832,3.5355339059327378,4],[12.5,27.5,22.88235294117647,"medium",5.2941176470588225,132.35294117647055,3.5355339059327378,4],[17.5,27.5,23.029411764705884,"medium",4.92647058823529,123.16176470588225,3.5355339059327378,4],[22.5,27.5,23.61764705882353,"medium",3.4558823529411775,86.39705882352943,3.5355339059327378,4],[27.5,27.5,24.16176470588235,"medium",2.0955882352941213,52.389705882353034,3.5355339059327378,4],[32.5,27.5,25.279411764705884,"low",0.0,0.0,3.5355339059327378,4],[37.5,27.5,25.75,"low",0.0,0.0,3.5355339059327378,4],[42.5,27.5,26.279411764705884,"low",0.0,0.0,3.5355339059327378,4],[47.5,27.5,26.485294117647058,"low",0.0,0.0,3.5355339059327378,4],[52.5,27.5,26.544117647058822,"low",0.0,0.0,3.5355339059327378,4],[57.5,27.5,26.443181818181817,"low",0.0,0.0,3.5355339059327378,4],[2.5,32.5,24.6260162601626,"medium",0.9349593495934982,23.373983739837456,3.5355339059327378,4],[7.5,32.5,24.647058823529413,"medium",0.8823529411764675,22.058823529411686,3.5355339059327378,4],[12.5,32.5,25.11764705882353,"low",0.0,0.0,3.5355339059327378,4],[17.5,32.5,25.38235294117647,"low",0.0,0.0,3.5355339059327378,4],[22.5,32.5,25.970588235294116,"low",0.0,0.0,3.5355339059327378,4],[27.5,32.5,26.455882352941178,"low",0.0,0.0,3.5355339059327378,4],[32.5,32.5,27.102941176470587,"low",0.0,0.0,3.5355339059327378,4],[37.5,32.5,27.455882352941178,"low",0.0,0.0,3.5355339059327378,4],[42.5,32.5,27.514705882352942,"low",0.0,0.0,3.5355339059327378,4],[47.5,32.5,27.720588235294116,"low",0.0,0.0,3.5355339059327378,4],[52.5,32.5,28.25,"low",0.0,0.0,3.5355339059327378,4],[57.5,32.5,28.36111111111111,"low",0.0,0.0,3.5355339059327378,4],[2.5,37.5,24.835051546391753,"medium",0.4123711340206171,10.309278350515427,3.5355339059327378,4],[7.5,37.5,24.902439024390244,"medium",0.24390243902439046,6.0975609756097615,3.5355339059327378,4],[12.5,37.5,25.681818181818183,"low",0.0,0.0,3.5355339059327378,4],[17.5,37.5,25.863636363636363,"low",0.0,0.0,3.5355339059327378,4],[22.5,37.5,26.681818181818183,"low",0.0,0.0,3.5355339059327378,4],[27.5,37.5,26.863636363636363,"low",0.0,0.0,3.5355339059327378,4],[32.5,37.5,27.681818181818183,"low",0.0,0.0,3.5355339059327378,4],[37.5,37.5,27.772727272727273,"low",0.0,0.0,3.5355339059327378,4],[42.5,37.5,27.943181818181817,"low",0.0,0.0,3.5355339059327378,4],[47.5,37.5,28.03409090909091,"low",0.0,0.0,3.5355339059327378,4],[52.5,37.5,28.54539295392954,"low",0.0,0.0,3.5355339059327378,4],[57.5,37.5,28.641752577319586,"low",0.0,0.0,3.5355339059327378,4]],"mae":1.0255952380952384,"mae_count":24,"sites":24,"radius":17.67766952966369,"liters":6918.457293654198,"coverage":1.0}</script>
+  <script type="application/json" id="previewData">
+    {"cells":[[2.5,2.5,13.358247422680412,"high",29.104381443298966,727.6095360824742,3.5355339059327378,4],
+    [7.5,2.5,13.546747967479675,"high",28.633130081300813,715.8282520325203,3.5355339059327378,4],
+    [12.5,2.5,14.875,"high",25.3125,632.8125,3.5355339059327378,4],
+    [17.5,2.5,15.238636363636363,"high",24.40340909090909,610.0852272727273,3.5355339059327378,4],
+    [22.5,2.5,17.045454545454547,"high",19.88636363636363,497.1590909090907,3.5355339059327378,4],
+    [27.5,2.5,17.59090909090909,"high",18.522727272727273,463.06818181818187,3.5355339059327378,4],
+    [32.5,2.5,20.693181818181817,"medium",10.767045454545459,269.1761363636365,3.5355339059327378,4],
+    [37.5,2.5,21.329545454545453,"medium",9.176136363636367,229.40340909090918,3.5355339059327378,4],
+    [42.5,2.5,23.78409090909091,"medium",3.039772727272725,75.99431818181812,3.5355339059327378,4],
+    [47.5,2.5,24.238636363636363,"medium",1.9034090909090917,47.585227272727295,3.5355339059327378,4],
+    [52.5,2.5,25.81571815718157,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,2.5,26.0,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,7.5,13.546747967479675,"high",28.633130081300813,715.8282520325203,3.5355339059327378,4],
+    [7.5,7.5,13.75,"high",28.125,703.125,3.5355339059327378,4],
+    [12.5,7.5,14.867647058823529,"high",25.330882352941178,633.2720588235294,3.5355339059327378,4],
+    [17.5,7.5,15.691176470588236,"high",23.27205882352941,581.8014705882352,3.5355339059327378,4],
+    [22.5,7.5,16.926470588235293,"high",20.183823529411764,504.59558823529414,3.5355339059327378,4],
+    [27.5,7.5,18.235294117647058,"high",16.91176470588235,422.7941176470588,3.5355339059327378,4],
+    [32.5,7.5,20.58823529411765,"medium",11.029411764705879,275.73529411764696,3.5355339059327378,4],
+    [37.5,7.5,22.029411764705884,"medium",7.42647058823529,185.66176470588226,3.5355339059327378,4],
+    [42.5,7.5,23.794117647058822,"medium",3.014705882352944,75.3676470588236,3.5355339059327378,4],
+    [47.5,7.5,24.823529411764707,"medium",0.4411764705882337,11.029411764705843,3.5355339059327378,4],
+    [52.5,7.5,26.0,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,7.5,26.18428184281843,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,12.5,14.931818181818182,"high",25.170454545454543,629.2613636363636,3.5355339059327378,4],
+    [7.5,12.5,14.867647058823529,"high",25.330882352941178,633.2720588235294,3.5355339059327378,4],
+    [12.5,12.5,15.514705882352942,"high",23.713235294117645,592.8308823529412,3.5355339059327378,4],
+    [17.5,12.5,16.33823529411765,"high",21.654411764705877,541.360294117647,3.5355339059327378,4],
+    [22.5,12.5,18.044117647058822,"high",17.389705882352942,434.74264705882354,3.5355339059327378,4],
+    [27.5,12.5,19.41176470588235,"high",13.970588235294121,349.26470588235304,3.5355339059327378,4],
+    [32.5,12.5,21.764705882352942,"medium",8.088235294117645,202.20588235294113,3.5355339059327378,4],
+    [37.5,12.5,23.205882352941178,"medium",4.485294117647056,112.1323529411764,3.5355339059327378,4],
+    [42.5,12.5,24.970588235294116,"medium",0.07352941176471006,1.8382352941177516,3.5355339059327378,4],
+    [47.5,12.5,26.0,"low",0.0,0.0,3.5355339059327378,4],
+    [52.5,12.5,27.176470588235293,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,12.5,27.704545454545453,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,17.5,15.386363636363637,"high",24.034090909090907,600.8522727272726,3.5355339059327378,4],
+    [7.5,17.5,15.823529411764707,"high",22.941176470588232,573.5294117647059,3.5355339059327378,4],
+    [12.5,17.5,16.41176470588235,"high",21.47058823529412,536.7647058823529,3.5355339059327378,4],
+    [17.5,17.5,17.235294117647058,"high",19.41176470588235,485.2941176470588,3.5355339059327378,4],
+    [22.5,17.5,19.0,"high",15.0,375.0,3.5355339059327378,4],
+    [27.5,17.5,20.441176470588236,"medium",11.397058823529411,284.9264705882353,3.5355339059327378,4],
+    [32.5,17.5,22.794117647058822,"medium",5.514705882352944,137.8676470588236,3.5355339059327378,4],
+    [37.5,17.5,24.16176470588235,"medium",2.0955882352941213,52.389705882353034,3.5355339059327378,4],
+    [42.5,17.5,25.86764705882353,"low",0.0,0.0,3.5355339059327378,4],
+    [47.5,17.5,26.823529411764707,"low",0.0,0.0,3.5355339059327378,4],
+    [52.5,17.5,28.0,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,17.5,28.068181818181817,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,22.5,17.78409090909091,"high",18.039772727272723,450.9943181818181,3.5355339059327378,4],
+    [7.5,22.5,17.58823529411765,"high",18.529411764705877,463.23529411764696,3.5355339059327378,4],
+    [12.5,22.5,18.176470588235293,"high",17.058823529411764,426.47058823529414,3.5355339059327378,4],
+    [17.5,22.5,19.0,"high",15.0,375.0,3.5355339059327378,4],
+    [22.5,22.5,20.764705882352942,"medium",10.588235294117645,264.7058823529411,3.5355339059327378,4],
+    [27.5,22.5,22.205882352941178,"medium",6.985294117647056,174.6323529411764,3.5355339059327378,4],
+    [32.5,22.5,24.558823529411764,"medium",1.1029411764705888,27.573529411764717,3.5355339059327378,4],
+    [37.5,22.5,25.86764705882353,"low",0.0,0.0,3.5355339059327378,4],
+    [42.5,22.5,27.102941176470587,"low",0.0,0.0,3.5355339059327378,4],
+    [47.5,22.5,28.0,"low",0.0,0.0,3.5355339059327378,4],
+    [52.5,22.5,29.176470588235293,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,22.5,29.704545454545453,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,27.5,18.329545454545453,"high",16.676136363636367,416.90340909090924,3.5355339059327378,4],
+    [7.5,27.5,18.897058823529413,"high",15.257352941176467,381.43382352941165,3.5355339059327378,4],
+    [12.5,27.5,19.544117647058822,"high",13.639705882352944,340.99264705882365,3.5355339059327378,4],
+    [17.5,27.5,20.36764705882353,"medium",11.580882352941178,289.5220588235294,3.5355339059327378,4],
+    [22.5,27.5,22.073529411764707,"medium",7.316176470588234,182.90441176470583,3.5355339059327378,4],
+    [27.5,27.5,23.294117647058822,"medium",4.264705882352943,106.61764705882356,3.5355339059327378,4],
+    [32.5,27.5,25.529411764705884,"low",0.0,0.0,3.5355339059327378,4],
+    [37.5,27.5,26.61764705882353,"low",0.0,0.0,3.5355339059327378,4],
+    [42.5,27.5,27.794117647058822,"low",0.0,0.0,3.5355339059327378,4],
+    [47.5,27.5,28.691176470588236,"low",0.0,0.0,3.5355339059327378,4],
+    [52.5,27.5,29.926470588235293,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,27.5,30.068181818181817,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,32.5,20.57791327913279,"medium",11.055216802168024,276.3804200542006,3.5355339059327378,4],
+    [7.5,32.5,20.720588235294116,"medium",10.69852941176471,267.46323529411774,3.5355339059327378,4],
+    [12.5,32.5,21.83823529411765,"medium",7.904411764705879,197.61029411764696,3.5355339059327378,4],
+    [17.5,32.5,22.66176470588235,"medium",5.845588235294121,146.13970588235304,3.5355339059327378,4],
+    [22.5,32.5,23.897058823529413,"medium",2.7573529411764675,68.93382352941168,3.5355339059327378,4],
+    [27.5,32.5,24.941176470588236,"medium",0.14705882352941124,3.676470588235281,3.5355339059327378,4],
+    [32.5,32.5,26.235294117647058,"low",0.0,0.0,3.5355339059327378,4],
+    [37.5,32.5,27.205882352941178,"low",0.0,0.0,3.5355339059327378,4],
+    [42.5,32.5,28.38235294117647,"low",0.0,0.0,3.5355339059327378,4],
+    [47.5,32.5,29.33823529411765,"low",0.0,0.0,3.5355339059327378,4],
+    [52.5,32.5,31.044117647058822,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,32.5,31.351626016260163,"low",0.0,0.0,3.5355339059327378,4],
+    [2.5,37.5,20.86855670103093,"medium",10.328608247422677,258.21520618556696,3.5355339059327378,4],
+    [7.5,37.5,21.038617886178862,"medium",9.903455284552845,247.58638211382112,3.5355339059327378,4],
+    [12.5,37.5,22.59090909090909,"medium",6.022727272727275,150.56818181818187,3.5355339059327378,4],
+    [17.5,37.5,22.954545454545453,"medium",5.113636363636367,127.84090909090918,3.5355339059327378,4],
+    [22.5,37.5,24.647727272727273,"medium",0.8806818181818166,22.017045454545414,3.5355339059327378,4],
+    [27.5,37.5,25.011363636363637,"low",0.0,0.0,3.5355339059327378,4],
+    [32.5,37.5,26.761363636363637,"low",0.0,0.0,3.5355339059327378,4],
+    [37.5,37.5,27.125,"low",0.0,0.0,3.5355339059327378,4],
+    [42.5,37.5,28.818181818181817,"low",0.0,0.0,3.5355339059327378,4],
+    [47.5,37.5,29.272727272727273,"low",0.0,0.0,3.5355339059327378,4],
+    [52.5,37.5,31.259485094850948,"low",0.0,0.0,3.5355339059327378,4],
+    [57.5,37.5,31.54381443298969,"low",0.0,0.0,3.5355339059327378,4]],"mae":0.7952380952380952,"mae_count":24,"sites":24,"radius":17.67766952966369,"liters":20588.88287470431,"coverage":1.0}
+  </script>
+</body>
+</html>

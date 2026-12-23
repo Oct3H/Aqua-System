@@ -1,0 +1,7 @@
+{
+  "name": "aqua-system",
+  "productName": "Aqua System",
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "private": true
+}

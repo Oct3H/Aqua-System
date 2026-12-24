@@ -18,6 +18,15 @@ CONFIG = dict(width=60, height=40, depth=200, rain=1, target=25, efficiency=0.8)
 LOCAL = dict(base="http://127.0.0.1:11434/v1", model="example", revision="")
 
 
+class ServerStartup(unittest.TestCase):
+    def test_loopback_startup_needs_no_reverse_dns(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("socket.gethostbyaddr") as lookup:
+            lookup.side_effect = AssertionError("Loopback startup waited for reverse DNS")
+            with create_server(Path(tmp) / "test.sqlite3", port=0) as server:
+                self.assertEqual(server.server_address, ("127.0.0.1", server.server_port))
+                self.assertGreater(server.server_port, 0)
+
+
 class SurveyAPI(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

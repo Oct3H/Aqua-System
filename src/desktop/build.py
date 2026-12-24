@@ -83,7 +83,8 @@ def application(resources, platform, version):
     shutil.copyfile(HERE/"service.py", app/"desktop/service.py")
     if platform == "mac":
         shutil.copy(ROOT/"rdk_askpass", app)
-        run("/usr/bin/swiftc", "-O", "-module-cache-path", resources.parents[3].parent/"swift-cache",
+        run("/usr/bin/swiftc", "-O", "-target", "arm64-apple-macosx13.0",
+            "-module-cache-path", resources.parents[3].parent/"swift-cache",
             ROOT/"rdk_auth.swift", "-o", app/"aqua-rdk-auth")
     else:
         shutil.copyfile(HERE/"win_rdk.py", app/"desktop/win_rdk.py")

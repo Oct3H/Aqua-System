@@ -56,7 +56,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
+          - os: macos-26
             target: mac
             archive: Aqua-System-macOS-arm64.zip
           - os: windows-2025
@@ -85,6 +85,8 @@ jobs:
         run: |
           ditto -x -k dist/${{ matrix.archive }} unpacked
           codesign --verify --deep --strict "unpacked/Aqua System.app"
+          auth="unpacked/Aqua System.app/Contents/Resources/app/aqua-rdk-auth"
+          test "$(otool -l "$auth" | awk '$1 == "minos" {print $2}')" = "13.0"
           test "$(plutil -extract CFBundleShortVersionString raw 'unpacked/Aqua System.app/Contents/Info.plist')" = "$VERSION"
       - name: Extract and verify Windows app
         if: runner.os == 'Windows'

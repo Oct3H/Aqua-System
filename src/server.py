@@ -10,6 +10,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import chain, groupby
 from pathlib import Path
+from socketserver import TCPServer
 from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 
@@ -305,13 +306,20 @@ class SurveyHandler(BaseHTTPRequestHandler):
     do_POST = do_GET
 
 
+class LoopbackHTTPServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer resolves the host name, which can stall startup on offline Wi-Fi.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
+
+
 def create_server(db_path, port=8000):
     with closing(sqlite3.connect(db_path)) as db:
         db.execute("""CREATE TABLE IF NOT EXISTS samples (
             seq INTEGER PRIMARY KEY, survey TEXT NOT NULL,
             point_id TEXT NOT NULL, data TEXT NOT NULL,
             UNIQUE (survey, point_id))""")
-    server = ThreadingHTTPServer(("127.0.0.1", port), SurveyHandler)
+    server = LoopbackHTTPServer(("127.0.0.1", port), SurveyHandler)
     server.db = db_path
     server.rover = None
     server.rdk = None

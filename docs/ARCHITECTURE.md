@@ -2,7 +2,7 @@
 
 ## 启动
 
-在项目根目录使用 Python 3.11 或更新版本，运行 `python server.py`，访问 http://127.0.0.1:8000/ 。无需安装第三方包。第二个实例可用 `python server.py --port 8001 --db second.sqlite3`。Node 仅用于校验前端语法。
+在仓库的 `src/` 目录使用 Python 3.11 或更新版本，运行 `python server.py`，访问 http://127.0.0.1:8000/ 。无需安装第三方包。第二个实例可用 `python server.py --port 8001 --db second.sqlite3`。桌面构建和自动化测试另需 Node.js。详见[桌面版说明](../src/desktop/README.md)。
 
 ## 已实现的数据流
 

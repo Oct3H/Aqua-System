@@ -1,0 +1,7 @@
+#!/bin/sh
+# Only OpenSSH reads stdout. Never display a remote-provided prompt as a local dialog.
+case "$1" in
+  *"password:"*|*"Password:"*) ;;
+  *) exit 1 ;;
+esac
+exec /usr/bin/osascript -e 'set inputDialog to (display dialog "请输入 RDK X5 的板端登录密码。密码只传给本次 SSH 登录。" with title "Aqua System · 连接小车" default answer "" with hidden answer buttons {"取消", "连接"} default button "连接" cancel button "取消" giving up after 70)' -e 'if gave up of inputDialog then return ""' -e 'return text returned of inputDialog'
